@@ -40,8 +40,8 @@ jobs:
         env:
           # 项目页必须带仓库名子路径，否则静态资源 404
           BASE_PATH: /${{ github.event.repository.name }}/
-          VITE_GITHUB_ROOMS: ${{ vars.VITE_GITHUB_ROOMS }}
-          VITE_OAUTH_EXCHANGE_URL: ${{ vars.VITE_OAUTH_EXCHANGE_URL }}
+          VITE_GITHUB_ROOMS: ${{ vars.VITE_GITHUB_ROOMS || '[{"owner":"Ink-dark","repo":"ChatRooms","label":"ChatRoom"}]' }}
+          VITE_OAUTH_EXCHANGE_URL: ${{ vars.VITE_OAUTH_EXCHANGE_URL || 'https://chat-router.9178013.xyz' }}
         run: npm run build
 
       - name: Ensure .nojekyll
